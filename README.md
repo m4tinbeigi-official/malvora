@@ -31,7 +31,7 @@ MALVORA collects Android malware that targets Persian-speaking users (SMS/OTP st
 | `docs/families.md` | Who is who: Velora/Vision RaaS, Zirex, Lebeka, CatX, Spider, funytun, xnotice, SMS farms — specialities, lures, pricing seen in their sales channels |
 | `docs/methodology.md` | How the lab works (sinkhole phone, anti-evasion profile, memory DEX dumping, packer sweep) and our red lines |
 | `reports/` | Sanitised round reports and the payload deep-dive |
-| `tools/` | Defensive tooling: `packer_sweep.py` (APK packer/zip-trick triage), `memdex.c` (DEX dumper from process memory, for rooted lab devices), `velora_assets_decrypt.py` (decrypts Velora's AES-CTR config assets with the recovered family key), `site_build.py` (the dashboard generator) |
+| `tools/` | Defensive tooling: `packer_sweep.py` (APK packer/zip-trick triage), `memdex.c` (DEX dumper from process memory, for rooted lab devices), `velora_assets_decrypt.py` (decrypts Velora's AES-CTR config assets with the recovered family key), `site_build.py` (static site generator), `make_assets.py` (derives mark, icons and `og.png` from `docs/malvora-logo.png`), `check_build.py` (self-check) |
 | `data/stats.json` | Aggregate statistics behind the dashboard |
 
 ## What is deliberately **not** here
