@@ -17,9 +17,9 @@
 <link rel="alternate" type="application/rss+xml" title="MALVORA reports" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/Vazirmatn-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=01561ba0">
-<script>(function(){try{var L=document.documentElement.lang,alt=document.querySelector('a.lang'),saved=null;
+<script>(function(){var BASE='__BASE__';try{var L=document.documentElement.lang,alt=document.querySelector('a.lang'),saved=null;
 try{saved=localStorage.getItem('malvora_lang')}catch(e){}
-var root=(location.pathname==='/'||location.pathname==='/en/');
+var root=(location.pathname===BASE||location.pathname===BASE+'en/');
 if(saved){if(saved!==L&&alt&&root)location.replace(alt.getAttribute('href'));return}
 if(root&&!sessionStorage.getItem('malvora_autolang')){sessionStorage.setItem('malvora_autolang','1');
 var first=String((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();

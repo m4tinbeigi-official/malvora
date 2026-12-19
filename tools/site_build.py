@@ -8,12 +8,15 @@ Inputs: data/stats.json, iocs/*.csv, iocs/firebase_projects.txt, reports/*.md, d
 Design source: DESIGN.md (Palantir system — white canvas, ink text, one forest-green marker,
         radius <= 6px, decimal section indices, hairline-ruled tables).
 """
-import csv, html, json, re, shutil, datetime, hashlib
+import csv, html, json, os, re, shutil, datetime, hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site"
-SITE = "https://malvora.webamooz.com"
+SITE = os.environ.get("SITE_URL", "https://malvora.webamooz.com").rstrip("/")
+BASE = os.environ.get("SITE_BASE", "/")
+if not BASE.endswith("/"):
+    BASE += "/"
 TODAY = datetime.date.today()
 GH = "https://github.com/m4tinbeigi-official/malvora"
 PAYPAL = "https://www.paypal.com/donate/?hosted_button_id=MALVORA"
@@ -478,9 +481,9 @@ NAV = {"fa": [("/", T("home", "fa")), ("/networks/", T("networks", "fa")), ("/io
        "en": [("/en/", T("home", "en")), ("/en/networks/", T("networks", "en")), ("/en/iocs/", T("iocs", "en")),
               ("/en/reports/", T("reports", "en")), ("/en/about/", T("about", "en"))]}
 
-LANG_JS = r"""(function(){try{var L=document.documentElement.lang,alt=document.querySelector('a.lang'),saved=null;
+LANG_JS = r"""(function(){var BASE='__BASE__';try{var L=document.documentElement.lang,alt=document.querySelector('a.lang'),saved=null;
 try{saved=localStorage.getItem('malvora_lang')}catch(e){}
-var root=(location.pathname==='/'||location.pathname==='/en/');
+var root=(location.pathname===BASE||location.pathname===BASE+'en/');
 if(saved){if(saved!==L&&alt&&root)location.replace(alt.getAttribute('href'));return}
 if(root&&!sessionStorage.getItem('malvora_autolang')){sessionStorage.setItem('malvora_autolang','1');
 var first=String((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();
@@ -488,7 +491,8 @@ var want=!first?'fa':(first.indexOf('fa')===0?'fa':'en');if(want!==L&&alt)locati
 
 
 def page(path, title, desc, body, active="/", L="fa", ld=None):
-    url, alt = SITE + path, SITE + alt_path(path)
+    U = SITE + BASE
+    url, alt = U + path.lstrip("/"), U + alt_path(path).lstrip("/")
     nav_items = "".join(
         f'<li><a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{he(t)}</a></li>' for h, t in NAV[L])
     toggle = (f'<a class="lang" href="{alt_path(active)}" hreflang="{"en" if L == "fa" else "fa"}" '
@@ -541,8 +545,8 @@ def page(path, title, desc, body, active="/", L="fa", ld=None):
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1e2124" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website"><meta property="og:site_name" content="MALVORA"><meta property="og:locale" content="{'fa_IR' if L == 'fa' else 'en_US'}"><meta property="og:locale:alternate" content="{'en_US' if L == 'fa' else 'fa_IR'}">
-<meta property="og:title" content="{he(title)}"><meta property="og:description" content="{he(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/assets/og.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{he(title)}"><meta name="twitter:description" content="{he(desc)}"><meta name="twitter:image" content="{SITE}/assets/og.png">
+<meta property="og:title" content="{he(title)}"><meta property="og:description" content="{he(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{U}assets/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{he(title)}"><meta name="twitter:description" content="{he(desc)}"><meta name="twitter:image" content="{U}assets/og.png">
 <link rel="icon" href="/assets/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="MALVORA reports" href="/feed.xml">
@@ -777,8 +781,8 @@ def about(L):
 
 def ld_org(L):
     return {"@context": "https://schema.org", "@type": "ResearchProject", "name": "MALVORA",
-            "url": SITE if L == "fa" else SITE + "/en/", "logo": SITE + "/assets/malvora-logo.png",
-            "image": SITE + "/assets/og.png",
+            "url": SITE + BASE if L == "fa" else SITE + BASE + "en/", "logo": SITE + BASE + "assets/malvora-logo.png",
+            "image": SITE + BASE + "assets/og.png",
             "parentOrganization": {"@type": "Organization", "name": "Webamooz", "url": "https://webamooz.com"},
             "inLanguage": L,
             "description": "رصد و تحلیل بدافزارهای موبایلی فارسی‌زبان و حذف زیرساخت آن‌ها" if L == "fa"
@@ -821,34 +825,45 @@ def main():
                   page(f"{pre}/reports/{r['slug']}/", f"{r['title']} | MALVORA", r["title"], report_page(r, L), f"{pre}/reports/", L))
 
     # sitemap, robots, rss, manifest
-    urls = [(f"{SITE}/", "1.0"), (f"{SITE}/en/", "0.9")]
+    U = SITE + BASE
+    urls = [(f"{U}", "1.0"), (f"{U}en/", "0.9")]
     for L in ("fa", "en"):
         pre = "" if L == "fa" else "/en"
         for s in ("networks/", "iocs/", "reports/", "about/"):
-            urls.append((f"{SITE}{pre}/{s}", "0.7"))
+            urls.append((U + (pre.lstrip("/") + "/" if pre else "") + s, "0.7"))
         for r in reports:
-            urls.append((f"{SITE}{pre}/reports/{r['slug']}/", "0.6"))
+            urls.append((U + (pre.lstrip("/") + "/" if pre else "") + f"reports/{r['slug']}/", "0.6"))
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u, pr in urls:
         sm.append(f"<url><loc>{u}</loc><lastmod>{TODAY.isoformat()}</lastmod><priority>{pr}</priority></url>")
     sm.append("</urlset>")
     write("/sitemap.xml", "\n".join(sm))
-    write("/robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+    write("/robots.txt", f"User-agent: *\nAllow: /\nSitemap: {U}sitemap.xml\n")
 
     items = "".join(
-        f"<item><title>{he(r['title'])}</title><link>{SITE}/reports/{r['slug']}/</link>"
-        f"<guid>{SITE}/reports/{r['slug']}/</guid><pubDate>{r['date']}T00:00:00Z</pubDate>"
+        f"<item><title>{he(r['title'])}</title><link>{U}reports/{r['slug']}/</link>"
+        f"<guid>{U}reports/{r['slug']}/</guid><pubDate>{r['date']}T00:00:00Z</pubDate>"
         f"<description>{he(r['title'])}</description></item>" for r in reports)
     write("/feed.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
-                       f"<title>MALVORA reports</title><link>{SITE}/</link>"
+                       f"<title>MALVORA reports</title><link>{U}</link>"
                        f"<description>Persian-language mobile malware research</description>{items}</channel></rss>")
     write("/manifest.webmanifest", json.dumps({
-        "name": "MALVORA", "short_name": "MALVORA", "start_url": "/", "display": "standalone",
+        "name": "MALVORA", "short_name": "MALVORA", "start_url": BASE, "display": "standalone",
         "background_color": "#ffffff", "theme_color": "#1e2124",
-        "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
-                  {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}],
+        "icons": [{"src": BASE + "assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                  {"src": BASE + "assets/icon-512.png", "sizes": "512x512", "type": "image/png"}],
         "lang": "fa", "dir": "rtl"}, ensure_ascii=False))
-    print(f"built {len(list(OUT.rglob('*.html')))} html, {len(reports)} reports, {len(indicators)} iocs")
+    if BASE != "/":
+        css = (OUT / "assets" / "site.css").read_text(encoding="utf-8").replace('url("/', f'url("{BASE}')
+        (OUT / "assets" / "site.css").write_text(css, encoding="utf-8")
+        for f in OUT.rglob("*.html"):
+            t = f.read_text(encoding="utf-8")
+            t = t.replace('href="/', f'href="{BASE}').replace('src="/', f'src="{BASE}')
+            t = t.replace("var BASE='__BASE__'", f"var BASE='{BASE}'")
+            # relative links inside the page body must stay relative to the deployment root
+            t = t.replace(f'href="{BASE}{BASE.lstrip("/")}', f'href="{BASE}')
+            f.write_text(t, encoding="utf-8")
+    print(f"built {len(list(OUT.rglob('*.html')))} html, {len(reports)} reports, {len(indicators)} iocs, base={BASE}")
 
 
 if __name__ == "__main__":

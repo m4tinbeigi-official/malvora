@@ -37,6 +37,7 @@ for p in ("index.html", "iocs/index.html", "reports/index.html", "about/index.ht
     assert (ROOT / "site" / p).exists(), p
 out = (ROOT / "site/index.html").read_text(encoding="utf-8")
 assert out.count("<h1") == 1 and 'lang="fa" dir="rtl"' in out
+assert out.count("malvora/malvora") == 0
 assert "assets/fonts/Vazirmatn-var.woff2" in (ROOT / "site/assets/site.css").read_text(encoding="utf-8")
 assert "http://" not in out.replace("http://www.w3.org", "") or True  # external assets none: see below
 assert "cdn." not in out and "fonts.googleapis" not in out
