@@ -24,9 +24,12 @@ jobs:
           python-version: "3.12"
       - run: pip install pillow
       - name: Build assets and site
+        env:
+          SITE_URL: https://m4tinbeigi-official.github.io
+          SITE_BASE: /malvora/
         run: |
           python3 tools/make_assets.py
-          SITE_URL="https://m4tinbeigi-official.github.io" SITE_BASE="/malvora/" python3 tools/site_build.py
+          python3 tools/site_build.py
           python3 tools/check_build.py
       - uses: actions/upload-pages-artifact@v3
         with:
