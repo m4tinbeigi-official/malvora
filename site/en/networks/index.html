@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tracked families | MALVORA</title>
+<meta name="description" content="We analyse submitted and publicly sold Android samples statically and dynamically, map their command-and-control infrastructure, and follow the takedowns thro">
+<link rel="canonical" href="https://malvora.webamooz.com/en/networks/">
+<link rel="alternate" hreflang="fa" href="https://malvora.webamooz.com/networks/"><link rel="alternate" hreflang="en" href="https://malvora.webamooz.com/en/networks/"><link rel="alternate" hreflang="x-default" href="https://malvora.webamooz.com/networks/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1e2124" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MALVORA"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="fa_IR">
+<meta property="og:title" content="Tracked families | MALVORA"><meta property="og:description" content="We analyse submitted and publicly sold Android samples statically and dynamically, map their command-and-control infrastructure, and follow the takedowns thro"><meta property="og:url" content="https://malvora.webamooz.com/en/networks/"><meta property="og:image" content="https://malvora.webamooz.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Tracked families | MALVORA"><meta name="twitter:description" content="We analyse submitted and publicly sold Android samples statically and dynamically, map their command-and-control infrastructure, and follow the takedowns thro"><meta name="twitter:image" content="https://malvora.webamooz.com/assets/og.png">
+<link rel="icon" href="/assets/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="MALVORA reports" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/Vazirmatn-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=01561ba0">
+<script>(function(){try{var L=document.documentElement.lang,alt=document.querySelector('a.lang'),saved=null;
+try{saved=localStorage.getItem('malvora_lang')}catch(e){}
+var root=(location.pathname==='/'||location.pathname==='/en/');
+if(saved){if(saved!==L&&alt&&root)location.replace(alt.getAttribute('href'));return}
+if(root&&!sessionStorage.getItem('malvora_autolang')){sessionStorage.setItem('malvora_autolang','1');
+var first=String((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();
+var want=!first?'fa':(first.indexOf('fa')===0?'fa':'en');if(want!==L&&alt)location.replace(alt.getAttribute('href'))}}catch(e){}})();</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="/en/" aria-label="MALVORA"><img src="/assets/mark.png?v=bda46e33" alt="" width="28" height="28"><b>MALVORA</b></a>
+<button class="menu-btn" aria-expanded="false" aria-label="Menu"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<nav class="main" aria-label="Main"><ul><li><a href="/en/">Home</a></li><li><a href="/en/networks/" aria-current="page">Families</a></li><li><a href="/en/iocs/">IOCs</a></li><li><a href="/en/reports/">Reports</a></li><li><a href="/en/about/">Methodology</a></li><li><a class="lang" href="/networks/" hreflang="fa" data-setlang="fa">فا</a></li></ul></nav>
+</div></header>
+<main id="main" class="wrap">
+<section class="sec-lg">
+<div class="sec-head"><span class="idx">/1.0</span><h1 class="ph">Tracked families</h1></div>
+<div class="tw"><table><thead><tr><th>Speciality</th><th>Typical lures</th><th>Monetisation</th><th>Technical notes</th></tr></thead><tbody><tr><td>Velora / Vision</td><td>SMS &amp; OTP stealer, banking data scraper; the largest network</td><td>wedding invitation, subsidy decile, &quot;sigheh&quot; dating, free Yalda internet, PDF/photo viewers</td><td>Malware-as-a-service: 30-day panel ≈ US$80 (paid in TRX); card cash-out</td><td>Protobuf C2 (/GetSettings, /SendData, /UploadFile, /Gateway), per-build port_id HMAC, encrypted config assets (AES-CTR, one family key), **separate C2 domain used when a VPN is active**, off-mode SMS-to-operator fallback, SMS command channel, census of 48 Iranian crypto-exchange apps, bulk-SMS farm feature, native anti-Frida stub</td></tr><tr><td>Zirex (a.k.a. Dolatyar)</td><td>Kotlin rewrite of the same tool set</td><td>government-subsidy (&quot;دولت‌یار&quot;) app</td><td>panel rental</td><td>ktor client, WorkManager + SyncAdapter persistence, telemetry of root/hook/emulator sent to C2, commands sendsms ussd allsms banksms cardnumbers balance hide changeicon silent offmode…</td></tr><tr><td>Lebeka</td><td>fake judicial notice (&quot;ابلاغیه&quot;)</td><td>&quot;electronic notice&quot;, &quot;Sana&quot;</td><td>account draining with second password</td><td>B4A, C2 address dead-dropped in a GitHub text file (removed), Iranian hosting to dodge filtering</td></tr><tr><td>CatX</td><td>remote control + simultaneous bank phishing site</td><td>office circulars, monthly report cards, lost documents</td><td>builder sales</td><td>hidden icon, 30-second command polling, XOR+HMAC config, Hostinger behind Cloudflare</td></tr><tr><td>Spider</td><td>free builder → many low-skill customers</td><td>games, &quot;loan&quot; tools, Yalda internet</td><td>free builder, paid panel</td><td>FCM command channel, panels under /data/&lt;owner&gt;/rat/&lt;customer&gt;/, 2 600+ members in the sales channel</td></tr><tr><td>funytun</td><td>packed SMS stealer with Cloudflare edge scanner</td><td>BtcMiner, caller-ID, digital postcard</td><td>access rental</td><td>payload in zzconf_payload.bin, probes 34 Cloudflare edge IPs and picks the fastest, FCM, TLS pinning</td></tr><tr><td>xnotice / Netix</td><td>panel on Cloudflare Workers</td><td>notices, government alerts</td><td>selling access to infected phones</td><td>commands stored in Workers KV</td></tr><tr><td>SMS farms / tax &amp; judicial lures</td><td>mass SMS sent from victims&#x27; phones</td><td>welfare package, fines, tax links</td><td>selling lines &amp; sending panels, cheap .click/.sbs domains</td><td>multi-day domains, pages that both harvest cards and serve the APK</td></tr></tbody></table></div>
+</section>
+</main>
+<footer><div class="wrap">
+<div class="cols"><div><p>MALVORA is an independent research project by <a href="https://webamooz.com" rel="noopener">Webamooz</a>. Takedown requests are filed with <a href="https://scamminder.com" rel="noopener">ScamMinder</a>. No victim data is published here.</p></div><div><p class="fh">Data &amp; tooling</p><ul><li><a href="/data/stats.json">Raw statistics (JSON)</a></li><li><a href="/en/iocs/">Indicators</a></li><li><a href="https://github.com/m4tinbeigi-official/malvora" rel="noopener">GitHub: YARA &amp; Suricata rules</a></li><li><a href="/feed.xml">RSS feed</a></li></ul></div><div><p class="fh">Project</p><ul><li><a href="/en/about/">Methodology</a></li><li><a href="/en/reports/">Reports</a></li><li><a href="/networks/" data-setlang="fa">فارسی</a></li></ul></div></div>
+<div class="partners">
+<a href="https://webamooz.com" rel="noopener">Webamooz</a>
+<a href="https://scamminder.com" rel="noopener">ScamMinder</a>
+<span>Data last updated 2026-12-19</span>
+</div>
+</div></footer>
+<script src="/assets/site.js?v=c86f0ec8" defer></script>
+</body></html>

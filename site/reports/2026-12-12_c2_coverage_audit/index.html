@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C2 coverage audit — 2026-12-12 | MALVORA</title>
+<meta name="description" content="C2 coverage audit — 2026-12-12">
+<link rel="canonical" href="https://malvora.webamooz.com/reports/2026-12-12_c2_coverage_audit/">
+<link rel="alternate" hreflang="fa" href="https://malvora.webamooz.com/reports/2026-12-12_c2_coverage_audit/"><link rel="alternate" hreflang="en" href="https://malvora.webamooz.com/en/reports/2026-12-12_c2_coverage_audit/"><link rel="alternate" hreflang="x-default" href="https://malvora.webamooz.com/reports/2026-12-12_c2_coverage_audit/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1e2124" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MALVORA"><meta property="og:locale" content="fa_IR"><meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="C2 coverage audit — 2026-12-12 | MALVORA"><meta property="og:description" content="C2 coverage audit — 2026-12-12"><meta property="og:url" content="https://malvora.webamooz.com/reports/2026-12-12_c2_coverage_audit/"><meta property="og:image" content="https://malvora.webamooz.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="C2 coverage audit — 2026-12-12 | MALVORA"><meta name="twitter:description" content="C2 coverage audit — 2026-12-12"><meta name="twitter:image" content="https://malvora.webamooz.com/assets/og.png">
+<link rel="icon" href="/assets/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="MALVORA reports" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/Vazirmatn-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=01561ba0">
+<script>(function(){try{var L=document.documentElement.lang,alt=document.querySelector('a.lang'),saved=null;
+try{saved=localStorage.getItem('malvora_lang')}catch(e){}
+var root=(location.pathname==='/'||location.pathname==='/en/');
+if(saved){if(saved!==L&&alt&&root)location.replace(alt.getAttribute('href'));return}
+if(root&&!sessionStorage.getItem('malvora_autolang')){sessionStorage.setItem('malvora_autolang','1');
+var first=String((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();
+var want=!first?'fa':(first.indexOf('fa')===0?'fa':'en');if(want!==L&&alt)location.replace(alt.getAttribute('href'))}}catch(e){}})();</script>
+
+</head>
+<body>
+<a class="skip" href="#main">رفتن به محتوا</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="/" aria-label="MALVORA"><img src="/assets/mark.png?v=bda46e33" alt="" width="28" height="28"><b>MALVORA</b></a>
+<button class="menu-btn" aria-expanded="false" aria-label="منو"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<nav class="main" aria-label="منوی اصلی"><ul><li><a href="/">خانه</a></li><li><a href="/networks/">خانواده‌ها</a></li><li><a href="/iocs/">شاخص‌های آلودگی</a></li><li><a href="/reports/" aria-current="page">گزارش‌ها</a></li><li><a href="/about/">روش کار</a></li><li><a class="lang" href="/en/reports/" hreflang="en" data-setlang="en">EN</a></li></ul></nav>
+</div></header>
+<main id="main" class="wrap">
+<article class="sec-lg">
+<p class="note" style="border:0;padding:0;margin-bottom:8px"><time datetime="2026-12-12">۲۱ آذر ۱۴۰۵</time></p>
+<h1 style="color:var(--ink);font-size:clamp(28px,3.6vw,50px);letter-spacing:-.025em;max-width:30ch">C2 coverage audit — 2026-12-12</h1>
+<div class="prose" style="margin-top:36px"><p>Goal: prove that every risky sample in the corpus has a confirmed command-and-control (C2) channel, and that no packed/encrypted sample slipped through static triage.</p>
+<h2>Result</h2>
+<div class="tw"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>Samples in corpus</td><td>190</td></tr><tr><td>Risky (SMS/accessibility/overlay/packed or known family)</td><td>119</td></tr><tr><td>Risky with at least one confirmed C2 (static or dynamic)</td><td>115</td></tr><tr><td>Explained without C2</td><td>4 — a WAP-push helper tool, an empty builder template, an SMS-command-only RAT (no network C2 by design), and a crash-on-start packed app whose payload never loads</td></tr><tr><td>Archives/kits re-verified</td><td>35</td></tr><tr><td>Packed samples</td><td>52 (all unpacked statically or by memory dump)</td></tr><tr><td>New C2 discovered during the audit</td><td>0 — every C2 was already in the feed</td></tr></tbody></table></div>
+<h2>Method</h2>
+<ol><li><strong>Static sweep</strong> (<code>tools/packer_sweep.py</code>) over all APKs: packer libraries, stub-DEX + high-entropy asset pairs, DEX/APK inside assets, string-encryption and reflection density, anti-analysis strings, multidex, zip tricks (fake *encrypted* flag, overlapped entries, SignatureKiller). The sweep reads zip entries itself so that the fake-encryption flag and overlaps cannot hide content from the analyst (Android ignores both).</li><li><strong>Dynamic runs</strong> with the anti-evasion profile for every packed/suspicious sample; traffic captured in the sinkhole; <strong>memdex</strong> (out-of-process <code>/proc/&lt;pid&gt;/mem</code> DEX dumper) at three points of each run to recover payloads that never touch disk. 9/9 dumps succeeded, including Velora whose native stub kills any Frida-instrumented process.</li><li><strong>Evasion-indicator scan</strong> of each dumped payload (root/emulator/debugger/hook checks) to confirm nothing short-circuited the run.</li><li>Cross-check of every risky sample against the infrastructure database.</li></ol>
+<h2>Findings worth noting</h2>
+<ul><li>Fake <code>encrypted</code> zip flags on 72 samples and overlapped entries on 15 — enough to break several common analysis tools while running fine on Android.</li><li>52 samples carry an encrypted payload disguised as a <code>.proto</code>, <code>.bin</code> or <code>.txt</code> asset; one family key (Velora) decrypts all of its builds.</li><li>Memory dumps of CatX/Spider processes returned the Android System WebView DEX rather than a payload — those families are not packed; their code lives in the main <code>classes.dex</code>. Dumps are now hashed against known system DEX before analysis.</li><li>Zirex (Dolatyar) reports root/hook/emulator telemetry to its C2 and terminates only on hook detection; an out-of-process dumper is therefore sufficient.</li></ul>
+<p>Follow-up write-up: <a href="2026-12-12_payload_deep_dive.md"><code>2026-12-12_payload_deep_dive.md</code></a>.</p></div>
+</article>
+</main>
+<footer><div class="wrap">
+<div class="cols"><div><p>MALVORA یک پروژهٔ تحقیقاتی مستقل از <a href="https://webamooz.com" rel="noopener">وب‌آموز</a> است. درخواست‌های حذف با <a href="https://scamminder.com" rel="noopener">ScamMinder</a> ثبت می‌شوند. هیچ دادهٔ شخصی قربانیان منتشر نمی‌شود.</p></div><div><p class="fh">داده و ابزار</p><ul><li><a href="/data/stats.json">آمار خام (JSON)</a></li><li><a href="/iocs/">شاخص‌های آلودگی</a></li><li><a href="https://github.com/m4tinbeigi-official/malvora" rel="noopener">مخزن GitHub: قواعد YARA و Suricata</a></li><li><a href="/feed.xml">خوراک RSS</a></li></ul></div><div><p class="fh">پروژه</p><ul><li><a href="/about/">روش کار</a></li><li><a href="/reports/">گزارش‌ها</a></li><li><a href="/en/reports/2026-12-12_c2_coverage_audit/" data-setlang="en">English</a></li></ul></div></div>
+<div class="partners">
+<a href="https://webamooz.com" rel="noopener">Webamooz</a>
+<a href="https://scamminder.com" rel="noopener">ScamMinder</a>
+<span>آخرین به‌روزرسانی داده: ۲۸ آذر ۱۴۰۵</span>
+</div>
+</div></footer>
+<script src="/assets/site.js?v=c86f0ec8" defer></script>
+</body></html>

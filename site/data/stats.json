@@ -1,0 +1,960 @@
+{
+ "generated": "2026-12-18T20:47:19Z",
+ "samples": 297,
+ "risky": 119,
+ "risky_with_c2": 115,
+ "families": [
+  [
+   "بی‌خطر / نامرتبط",
+   87
+  ],
+  [
+   "مشکوک (خانوادهٔ نامشخص)",
+   41
+  ],
+  [
+   "Velora / Vision",
+   37
+  ],
+  [
+   "Lebeka",
+   16
+  ],
+  [
+   "CatX",
+   7
+  ],
+  [
+   "xnotice / Netix",
+   1
+  ],
+  [
+   "b4a sms stealer (url.t",
+   1
+  ]
+ ],
+ "per_day": [
+  [
+   "2026-12-02",
+   9,
+   9
+  ],
+  [
+   "2026-12-03",
+   16,
+   25
+  ],
+  [
+   "2026-12-04",
+   1,
+   26
+  ],
+  [
+   "2026-12-07",
+   75,
+   101
+  ],
+  [
+   "2026-12-08",
+   2,
+   103
+  ],
+  [
+   "2026-12-09",
+   87,
+   190
+  ],
+  [
+   "2026-12-12",
+   1,
+   191
+  ],
+  [
+   "2026-12-13",
+   28,
+   219
+  ],
+  [
+   "2026-12-14",
+   1,
+   220
+  ],
+  [
+   "2026-12-16",
+   52,
+   272
+  ],
+  [
+   "2026-12-17",
+   12,
+   284
+  ],
+  [
+   "2026-12-18",
+   13,
+   297
+  ]
+ ],
+ "infra_total": 296,
+ "infra_kinds": [
+  [
+   "domain",
+   227
+  ],
+  [
+   "firebase",
+   14
+  ],
+  [
+   "ip",
+   9
+  ],
+  [
+   "firebase-project",
+   8
+  ],
+  [
+   "phone",
+   7
+  ],
+  [
+   "telegram-chat",
+   6
+  ],
+  [
+   "ipv4",
+   6
+  ],
+  [
+   "telegram-bot",
+   3
+  ],
+  [
+   "cloudflare-account",
+   2
+  ],
+  [
+   "cloudflare-kv-namespace",
+   2
+  ],
+  [
+   "credential",
+   2
+  ],
+  [
+   "dead-drop",
+   2
+  ],
+  [
+   "offmode-sms",
+   2
+  ],
+  [
+   "api-host",
+   1
+  ],
+  [
+   "certificate",
+   1
+  ],
+  [
+   "c2-aux",
+   1
+  ],
+  [
+   "customer",
+   1
+  ],
+  [
+   "wallet",
+   1
+  ],
+  [
+   "url",
+   1
+  ]
+ ],
+ "infra_families": [
+  [
+   "Velora / Vision",
+   92
+  ],
+  [
+   "Lebeka",
+   40
+  ],
+  [
+   "CatX",
+   29
+  ],
+  [
+   "xnotice / Netix",
+   21
+  ],
+  [
+   "خارج از دامنه (adware)",
+   13
+  ],
+  [
+   "مزرعهٔ پیامکی",
+   9
+  ],
+  [
+   "ناشناخته",
+   7
+  ],
+  [
+   "Mad RAT / BasDoor",
+   6
+  ],
+  [
+   "Zirex / Dolatyar",
+   6
+  ],
+  [
+   "funytun",
+   5
+  ],
+  [
+   "Spider",
+   5
+  ],
+  [
+   "metii rat",
+   3
+  ],
+  [
+   "packed (در حال تحلیل)",
+   3
+  ],
+  [
+   "xphantom rat (c2)",
+   3
+  ],
+  [
+   "tax phishing kit (sms/ht",
+   3
+  ],
+  [
+   "devixor",
+   2
+  ],
+  [
+   "kivi (new rat, com.newsc",
+   2
+  ],
+  [
+   "sms phishing (gas-bill l",
+   2
+  ],
+  [
+   "sr live rat (c2)",
+   2
+  ],
+  [
+   "mad kit",
+   1
+  ],
+  [
+   "eblagh sabz kit",
+   1
+  ],
+  [
+   "eblagh phishing kit (san",
+   1
+  ],
+  [
+   "unknown (same server)",
+   1
+  ],
+  [
+   "b4a rat (irankhodro kit)",
+   1
+  ],
+  [
+   "marmolak rat (mr_liizrd,",
+   1
+  ],
+  [
+   "kit author (mtcole) — eb",
+   1
+  ],
+  [
+   "mad kit khalaf",
+   1
+  ],
+  [
+   "gov-subsidy lure cluster",
+   1
+  ],
+  [
+   "fb-ws rat (lineage uncle",
+   1
+  ],
+  [
+   "fb-ws rat — fcm topic 83",
+   1
+  ],
+  [
+   "gallery stealer exfil",
+   1
+  ],
+  [
+   "telegram account hijack",
+   1
+  ],
+  [
+   "gov-themed sms phishing",
+   1
+  ],
+  [
+   "sms sender infra",
+   1
+  ],
+  [
+   "apk dropper landing",
+   1
+  ],
+  [
+   "sms stealer (hejri.shams",
+   1
+  ],
+  [
+   "sms stealer (mmd.com «دی",
+   1
+  ],
+  [
+   "empirebesttv (movie app)",
+   1
+  ],
+  [
+   "phishing? (pivot)",
+   1
+  ],
+  [
+   "phishing gateway (leader",
+   1
+  ],
+  [
+   "leader portal gateway se",
+   1
+  ],
+  [
+   "supergram (unofficial te",
+   1
+  ],
+  [
+   "rubika account-takeover ",
+   1
+  ],
+  [
+   "fake-divar sms stealer (",
+   1
+  ],
+  [
+   "phishing gateway (mrz/le",
+   1
+  ],
+  [
+   "tax-audit lure (html smu",
+   1
+  ],
+  [
+   "sms dropper (funeral-not",
+   1
+  ],
+  [
+   "phishing (قوه قضائیه imp",
+   1
+  ],
+  [
+   "sms dropper sender",
+   1
+  ],
+  [
+   "unknown (دیجی نیک com.ma",
+   1
+  ],
+  [
+   "benign (itell voip app)",
+   1
+  ],
+  [
+   "shad member-selling shop",
+   1
+  ],
+  [
+   "unknown (دریافت جایزه)",
+   1
+  ],
+  [
+   "خدمات شاد stealer host (",
+   1
+  ],
+  [
+   "sms/rubika phishing (fak",
+   1
+  ],
+  [
+   "crypto phishing (fake si",
+   1
+  ],
+  [
+   "crypto phishing (fake tr",
+   1
+  ],
+  [
+   "crypto phishing (atomic ",
+   1
+  ],
+  [
+   "sms phishing (government",
+   1
+  ],
+  [
+   "legit (decoy)",
+   1
+  ],
+  [
+   "smishing lure (traffic-p",
+   1
+  ],
+  [
+   "phishing gateway (unveri",
+   1
+  ]
+ ],
+ "takedown_total": 90,
+ "takedown_down": 46,
+ "takedown_live": 44,
+ "reports_by_recipient": [
+  [
+   "Cloudflare",
+   23
+  ],
+  [
+   "Dynadot",
+   18
+  ],
+  [
+   "Namecheap",
+   18
+  ],
+  [
+   "ArvanCloud",
+   7
+  ],
+  [
+   "Atak",
+   5
+  ],
+  [
+   "Hostinger",
+   5
+  ],
+  [
+   "Hetzner",
+   5
+  ],
+  [
+   "Joker",
+   5
+  ],
+  [
+   "Host Sailor",
+   4
+  ],
+  [
+   "Google",
+   3
+  ],
+  [
+   "ParsPack",
+   3
+  ],
+  [
+   "GitHub",
+   2
+  ],
+  [
+   "NameSilo",
+   2
+  ],
+  [
+   "HostIran",
+   2
+  ],
+  [
+   "OVH",
+   2
+  ],
+  [
+   "PDR",
+   2
+  ],
+  [
+   "FreeDNS",
+   2
+  ],
+  [
+   "Tencent",
+   1
+  ],
+  [
+   "Leaseweb",
+   1
+  ],
+  [
+   "MizbanCloud",
+   1
+  ],
+  [
+   "NicNames",
+   1
+  ],
+  [
+   "DigitalOcean",
+   1
+  ]
+ ],
+ "hostcheck": {
+  "DOWN": 20,
+  "UP": 37,
+  "CONTENT_REMOVED": 11,
+  "PARKED": 3,
+  "SUSPENDED": 57,
+  "DEAD": 47,
+  "ORIGIN_DOWN": 1
+ },
+ "wallets": 96,
+ "watch_targets": 252,
+ "watch_candidates": 390,
+ "firebase_projects": 39,
+ "secrets_quarantined": 105,
+ "packers": [
+  [
+   "dynamic_loading",
+   139
+  ],
+  [
+   "anti_analysis",
+   91
+  ],
+  [
+   "encrypted_asset",
+   77
+  ],
+  [
+   "zip_flag_trick",
+   72
+  ],
+  [
+   "stub_dex",
+   52
+  ],
+  [
+   "multidex_apk",
+   24
+  ],
+  [
+   "dex_in_asset",
+   15
+  ],
+  [
+   "zip_overlap_trick",
+   15
+  ],
+  [
+   "signature_killer",
+   2
+  ],
+  [
+   "packer_lib",
+   1
+  ],
+  [
+   "string_enc",
+   1
+  ]
+ ],
+ "tg_per_day": [
+  [
+   "2026-10-20",
+   23
+  ],
+  [
+   "2026-10-21",
+   20
+  ],
+  [
+   "2026-10-22",
+   17
+  ],
+  [
+   "2026-10-23",
+   21
+  ],
+  [
+   "2026-10-24",
+   27
+  ],
+  [
+   "2026-10-25",
+   25
+  ],
+  [
+   "2026-10-26",
+   40
+  ],
+  [
+   "2026-10-27",
+   36
+  ],
+  [
+   "2026-10-28",
+   33
+  ],
+  [
+   "2026-10-29",
+   32
+  ],
+  [
+   "2026-10-30",
+   32
+  ],
+  [
+   "2026-10-31",
+   30
+  ],
+  [
+   "2026-11-01",
+   92
+  ],
+  [
+   "2026-11-02",
+   34
+  ],
+  [
+   "2026-11-03",
+   63
+  ],
+  [
+   "2026-11-04",
+   16
+  ],
+  [
+   "2026-11-05",
+   32
+  ],
+  [
+   "2026-11-06",
+   58
+  ],
+  [
+   "2026-11-07",
+   39
+  ],
+  [
+   "2026-11-08",
+   60
+  ],
+  [
+   "2026-11-09",
+   62
+  ],
+  [
+   "2026-11-10",
+   72
+  ],
+  [
+   "2026-11-11",
+   35
+  ],
+  [
+   "2026-11-12",
+   47
+  ],
+  [
+   "2026-11-13",
+   75
+  ],
+  [
+   "2026-11-14",
+   52
+  ],
+  [
+   "2026-11-15",
+   33
+  ],
+  [
+   "2026-11-16",
+   86
+  ],
+  [
+   "2026-11-17",
+   81
+  ],
+  [
+   "2026-11-18",
+   49
+  ],
+  [
+   "2026-11-19",
+   116
+  ],
+  [
+   "2026-11-20",
+   55
+  ],
+  [
+   "2026-11-21",
+   36
+  ],
+  [
+   "2026-11-22",
+   44
+  ],
+  [
+   "2026-11-23",
+   54
+  ],
+  [
+   "2026-11-24",
+   60
+  ],
+  [
+   "2026-11-25",
+   65
+  ],
+  [
+   "2026-11-26",
+   69
+  ],
+  [
+   "2026-11-27",
+   84
+  ],
+  [
+   "2026-11-28",
+   86
+  ],
+  [
+   "2026-11-29",
+   54
+  ],
+  [
+   "2026-11-30",
+   81
+  ],
+  [
+   "2026-12-01",
+   105
+  ],
+  [
+   "2026-12-02",
+   102
+  ],
+  [
+   "2026-12-03",
+   87
+  ],
+  [
+   "2026-12-04",
+   69
+  ],
+  [
+   "2026-12-05",
+   125
+  ],
+  [
+   "2026-12-06",
+   195
+  ],
+  [
+   "2026-12-07",
+   187
+  ],
+  [
+   "2026-12-08",
+   252
+  ],
+  [
+   "2026-12-09",
+   295
+  ],
+  [
+   "2026-12-10",
+   236
+  ],
+  [
+   "2026-12-11",
+   227
+  ],
+  [
+   "2026-12-12",
+   195
+  ],
+  [
+   "2026-12-13",
+   256
+  ],
+  [
+   "2026-12-14",
+   281
+  ],
+  [
+   "2026-12-15",
+   219
+  ],
+  [
+   "2026-12-16",
+   264
+  ],
+  [
+   "2026-12-17",
+   209
+  ],
+  [
+   "2026-12-18",
+   214
+  ]
+ ],
+ "tg_types": {
+  "channel": 117,
+  "bot": 61,
+  "group": 20,
+  "user": 47,
+  "other": 7
+ },
+ "tg_channels_groups": 137,
+ "tg_bots": 61,
+ "tg_history_channels": 100,
+ "tg_posts_60d": 5663,
+ "card_channel_months": {
+  "2025-07": {
+   "other": 101,
+   "total": 167,
+   "login": 30,
+   "form": 30,
+   "card": 6,
+   "new_cards": 3
+  },
+  "2025-08": {
+   "other": 2,
+   "total": 2,
+   "new_cards": 0
+  },
+  "2025-09": {
+   "other": 29,
+   "total": 1503,
+   "login": 920,
+   "otp": 552,
+   "form": 2,
+   "new_cards": 229
+  },
+  "2025-10": {
+   "login": 773,
+   "total": 1334,
+   "form": 35,
+   "otp": 487,
+   "other": 39,
+   "new_cards": 207
+  },
+  "2025-11": {
+   "login": 433,
+   "total": 739,
+   "otp": 268,
+   "form": 1,
+   "other": 37,
+   "new_cards": 114
+  },
+  "2025-12": {
+   "login": 62,
+   "total": 149,
+   "otp": 5,
+   "form": 8,
+   "other": 74,
+   "new_cards": 3
+  },
+  "2026-01": {
+   "other": 35,
+   "total": 49,
+   "login": 14,
+   "new_cards": 0
+  },
+  "2026-02": {
+   "other": 4,
+   "total": 34,
+   "login": 27,
+   "otp": 3,
+   "new_cards": 1
+  },
+  "2026-03": {
+   "other": 1,
+   "total": 1,
+   "new_cards": 0
+  },
+  "2026-05": {
+   "other": 1,
+   "total": 1,
+   "new_cards": 0
+  },
+  "2026-08": {
+   "other": 7,
+   "total": 475,
+   "form": 244,
+   "card": 224,
+   "new_cards": 109
+  },
+  "2026-09": {
+   "form": 3,
+   "total": 21,
+   "other": 18,
+   "new_cards": 0
+  },
+  "2026-10": {
+   "other": 20,
+   "total": 27,
+   "card": 5,
+   "form": 2,
+   "new_cards": 2
+  },
+  "2026-12": {
+   "other": 1,
+   "total": 1,
+   "new_cards": 0
+  }
+ },
+ "iocs": 201,
+ "hashes": 157,
+ "families_en": [
+  [
+   "Benign / unrelated",
+   87
+  ],
+  [
+   "Suspicious (unattributed)",
+   41
+  ],
+  [
+   "Velora / Vision",
+   37
+  ],
+  [
+   "Lebeka",
+   16
+  ],
+  [
+   "CatX",
+   7
+  ],
+  [
+   "xnotice / Netix",
+   1
+  ],
+  [
+   "b4a sms stealer (url.t",
+   1
+  ]
+ ]
+}

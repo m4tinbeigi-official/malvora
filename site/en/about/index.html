@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Methodology | MALVORA</title>
+<meta name="description" content="We analyse submitted and publicly sold Android samples statically and dynamically, map their command-and-control infrastructure, and follow the takedowns thro">
+<link rel="canonical" href="https://malvora.webamooz.com/en/about/">
+<link rel="alternate" hreflang="fa" href="https://malvora.webamooz.com/about/"><link rel="alternate" hreflang="en" href="https://malvora.webamooz.com/en/about/"><link rel="alternate" hreflang="x-default" href="https://malvora.webamooz.com/about/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1e2124" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MALVORA"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="fa_IR">
+<meta property="og:title" content="Methodology | MALVORA"><meta property="og:description" content="We analyse submitted and publicly sold Android samples statically and dynamically, map their command-and-control infrastructure, and follow the takedowns thro"><meta property="og:url" content="https://malvora.webamooz.com/en/about/"><meta property="og:image" content="https://malvora.webamooz.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Methodology | MALVORA"><meta name="twitter:description" content="We analyse submitted and publicly sold Android samples statically and dynamically, map their command-and-control infrastructure, and follow the takedowns thro"><meta name="twitter:image" content="https://malvora.webamooz.com/assets/og.png">
+<link rel="icon" href="/assets/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="MALVORA reports" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/Vazirmatn-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=01561ba0">
+<script>(function(){try{var L=document.documentElement.lang,alt=document.querySelector('a.lang'),saved=null;
+try{saved=localStorage.getItem('malvora_lang')}catch(e){}
+var root=(location.pathname==='/'||location.pathname==='/en/');
+if(saved){if(saved!==L&&alt&&root)location.replace(alt.getAttribute('href'));return}
+if(root&&!sessionStorage.getItem('malvora_autolang')){sessionStorage.setItem('malvora_autolang','1');
+var first=String((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();
+var want=!first?'fa':(first.indexOf('fa')===0?'fa':'en');if(want!==L&&alt)location.replace(alt.getAttribute('href'))}}catch(e){}})();</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="/en/" aria-label="MALVORA"><img src="/assets/mark.png?v=bda46e33" alt="" width="28" height="28"><b>MALVORA</b></a>
+<button class="menu-btn" aria-expanded="false" aria-label="Menu"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<nav class="main" aria-label="Main"><ul><li><a href="/en/">Home</a></li><li><a href="/en/networks/">Families</a></li><li><a href="/en/iocs/">IOCs</a></li><li><a href="/en/reports/">Reports</a></li><li><a href="/en/about/" aria-current="page">Methodology</a></li><li><a class="lang" href="/about/" hreflang="fa" data-setlang="fa">فا</a></li></ul></nav>
+</div></header>
+<main id="main" class="wrap">
+<section class="sec-lg">
+<div class="sec-head"><span class="idx">/4.0</span><h1 class="ph">Methodology</h1></div>
+<div class="prose"><ol><li><strong>Intake</strong> — Telegram report bot, e-mail, and passive monitoring of public sales channels/bots (no joining of private groups without an invitation that was itself public, no interaction with sellers).</li><li><strong>Static triage</strong> — manifest/permissions, DEX strings, B4A/Kotlin/Flutter detection, embedded configs (<code>url.txt</code>/<code>port.txt</code>, Firebase <code>google-services</code>, Telegram bot IDs), <code>packer_sweep.py</code> for packer libraries, fake <code>encrypted</code> zip flags, overlapped zip entries and SignatureKiller-style tricks.</li><li><strong>Detonation</strong> — a real rooted Android phone on an isolated hotspot; all traffic goes to a mitmproxy sinkhole that answers geo-IP services with Iranian-looking responses and returns valid empty JSON / <code>ok:true</code> to Telegram Bot API calls. The phone runs an anti-evasion profile: root manager hidden, developer settings off, Iranian SIM/time-zone properties, special-access permissions pre-granted, early-exit detection and relaunch, indicator scan for root/emulator/hook checks after the run.</li><li><strong>Unpacking</strong> — <code>memdex</code> reads <code>/proc/&lt;pid&gt;/mem</code> from outside the process (no injection, so native anti-Frida stubs don't trigger) and restores wiped DEX headers; Frida is used only when memdex is insufficient. App-private files (<code>code_cache</code>, <code>shared_prefs</code>, databases) are copied after each run to recover decrypted configs.</li><li><strong>Infrastructure mapping</strong> — RDAP/WHOIS, passive DNS, urlscan, Firebase project enumeration, shared-IP and name-server pivots, wallet clustering.</li><li><strong>Takedown</strong> — evidence packages to registrars, hosters, Cloudflare, Google (Firebase) and GitHub under the ScamMinder abuse desk; status re-checked with periodic HTTP probes.</li></ol>
+<h2>Red lines</h2>
+<p>No access to attacker panels (even with leaked credentials), no victim data collection or storage, no purchases or messages to operators, no counter-hacking, no identification of individuals, no reporting to entities that could endanger victims.</p></div>
+</section>
+<section class="sec">
+<div class="sec-head"><span class="idx">/4.1</span><h2 class="ph">Disclosure policy</h2></div>
+<div class="prose"><p><strong>Purpose.</strong> This repository exists so defenders (telecom SOCs, banks, antivirus vendors, CERTs, researchers) can detect and block the campaigns we track. It is not a malware archive.</p>
+<p><strong>Published:</strong> attacker-controlled infrastructure (domains, IPs, URLs, Firebase project numbers, Telegram bot IDs, crypto wallets), cryptographic hashes of malicious APKs, detection rules, reverse-engineering write-ups of malware behaviour and protocols, aggregate statistics, and our own defensive tooling.</p>
+<p><strong>Never published:</strong> malware binaries or unpacked payloads; attacker panel source code or builders; any credential, token or key found in samples; anything captured from victims (the lab's sinkhole discards victim-side data; our analysis phones carry no real data); phone numbers, national IDs, card numbers; private Telegram invite links or chat dumps; the real identity of any person. Operator contact numbers extracted from malware configs are kept internally and shared only with the relevant providers.</p>
+<p><strong>Timing.</strong> Indicators are published after the corresponding takedown request has been filed with the provider. Detection rules may lag a few days so that takedowns land first.</p>
+<p><strong>Corrections.</strong> Legitimate services abused by attackers (e.g. public geo-IP APIs, CDNs, legitimate Iranian web services embedded as decoys) are excluded; if you find one listed, open an issue and it will be removed quickly.</p>
+<p><strong>Legal.</strong> All collection is passive: no logins to attacker panels, no purchases, no contact with operators, no exploitation of attacker systems. Samples were received from the public through our report bot or collected from public sales channels.</p></div>
+</section>
+</main>
+<footer><div class="wrap">
+<div class="cols"><div><p>MALVORA is an independent research project by <a href="https://webamooz.com" rel="noopener">Webamooz</a>. Takedown requests are filed with <a href="https://scamminder.com" rel="noopener">ScamMinder</a>. No victim data is published here.</p></div><div><p class="fh">Data &amp; tooling</p><ul><li><a href="/data/stats.json">Raw statistics (JSON)</a></li><li><a href="/en/iocs/">Indicators</a></li><li><a href="https://github.com/m4tinbeigi-official/malvora" rel="noopener">GitHub: YARA &amp; Suricata rules</a></li><li><a href="/feed.xml">RSS feed</a></li></ul></div><div><p class="fh">Project</p><ul><li><a href="/en/about/">Methodology</a></li><li><a href="/en/reports/">Reports</a></li><li><a href="/about/" data-setlang="fa">فارسی</a></li></ul></div></div>
+<div class="partners">
+<a href="https://webamooz.com" rel="noopener">Webamooz</a>
+<a href="https://scamminder.com" rel="noopener">ScamMinder</a>
+<span>Data last updated 2026-12-19</span>
+</div>
+</div></footer>
+<script src="/assets/site.js?v=c86f0ec8" defer></script>
+</body></html>
